@@ -121,11 +121,11 @@ def main():
 
     print()
     if failed:
-        print(f"ТЕСТЫ НЕ ПРОЙДЕНЫ ({len(failed)}):")
+        print(f"тесты не пройдены ({len(failed)}):")
         for m in failed:
             print("  -", m)
         sys.exit(1)
-    print("ВСЕ ТЕСТЫ ПРОЙДЕНЫ")
+    print("все тесты пройдены")
 
 
 if __name__ == "__main__":
