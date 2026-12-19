@@ -5,7 +5,7 @@
 Склонируйте репозиторий проекта:
 
 ```
-git clone https://github.com/yandex-praktikum/mle-project-sprint-4-v001.git
+git clone https://github.com/Anastasia783/mle-project-sprint-4-v001.git
 ```
 
 ## Активируйте виртуальное окружение
