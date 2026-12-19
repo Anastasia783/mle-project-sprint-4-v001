@@ -167,3 +167,8 @@ cython_debug/
 
 # project environment
 env_recsys_start/
+
+data/
+*.pkl
+*.cbm
+!test_service.log

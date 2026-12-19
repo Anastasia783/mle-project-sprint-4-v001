@@ -1,0 +1,85 @@
+Сервис: http://127.0.0.1:8000
+  OK   /health отвечает: {'status': 'ok', 'personal_users': 177498}
+1. Пользователь без персональных рекомендаций (user_id=1000000000) ===
+  scenario=popular history_len=0
+     1. track_id=53404      source=offline_popular
+     2. track_id=33311009   source=offline_popular
+     3. track_id=178529     source=offline_popular
+     4. track_id=35505245   source=offline_popular
+     5. track_id=24692821   source=offline_popular
+     6. track_id=795836     source=offline_popular
+     7. track_id=6705392    source=offline_popular
+     8. track_id=32947997   source=offline_popular
+     9. track_id=37384      source=offline_popular
+    10. track_id=45499814   source=offline_popular
+  OK   сценарий popular
+  OK   выдан топ популярных из top_popular.parquet
+  OK   выдано 10 рекомендаций
+2. Персональные рекомендации без онлайн-истории (user_id=4) ===
+  scenario=personal history_len=0
+     1. track_id=28036311   source=offline_personal
+     2. track_id=57730      source=offline_personal
+     3. track_id=37408177   source=offline_personal
+     4. track_id=57711      source=offline_personal
+     5. track_id=96079      source=offline_personal
+     6. track_id=647041     source=offline_personal
+     7. track_id=986        source=offline_personal
+     8. track_id=647035     source=offline_personal
+     9. track_id=41625041   source=offline_personal
+    10. track_id=42107316   source=offline_personal
+  OK   сценарий personal
+  OK   выданы первые K рекомендаций из recommendations.parquet
+  OK   все источники offline_personal
+
+3. Персональные рекомендации и онлайн-история (user_id=12) ===
+  До добавления событий:
+  scenario=personal history_len=0
+     1. track_id=27373110   source=offline_personal
+     2. track_id=29406193   source=offline_personal
+     3. track_id=28235202   source=offline_personal
+     4. track_id=31746480   source=offline_personal
+     5. track_id=29427239   source=offline_personal
+     6. track_id=30223381   source=offline_personal
+     7. track_id=30040066   source=offline_personal
+     8. track_id=29154889   source=offline_personal
+     9. track_id=29044560   source=offline_personal
+    10. track_id=31340438   source=offline_personal
+  Добавлена онлайн-история: [53404, 33311009, 178529]
+  После добавления событий:
+  scenario=personal+online history_len=3
+     1. track_id=328683     source=online_similar
+     2. track_id=27373110   source=offline_personal
+     3. track_id=148345     source=online_similar
+     4. track_id=29406193   source=offline_personal
+     5. track_id=178495     source=online_similar
+     6. track_id=28235202   source=offline_personal
+     7. track_id=170252     source=online_similar
+     8. track_id=31746480   source=offline_personal
+     9. track_id=96064      source=online_similar
+    10. track_id=29427239   source=offline_personal
+  OK   сценарий personal+online
+  OK   история пользователя учтена сервисом
+  OK   на первой позиции онлайн-рекомендация
+  OK   в выдаче есть и офлайн-рекомендации
+  OK   онлайн-треки - похожие на прослушанные
+  OK   прослушанные треки исключены из выдачи
+  OK   выдача изменилась после появления истории
+
+=== 4. Дополнительно: новый пользователь с онлайн-историей (user_id=1000000000) ===
+  scenario=popular+online history_len=1
+     1. track_id=37384      source=online_similar
+     2. track_id=33311009   source=offline_popular
+     3. track_id=6705392    source=online_similar
+     4. track_id=178529     source=offline_popular
+     5. track_id=96089      source=online_similar
+     6. track_id=35505245   source=offline_popular
+     7. track_id=53412      source=online_similar
+     8. track_id=24692821   source=offline_popular
+     9. track_id=148345     source=online_similar
+    10. track_id=795836     source=offline_popular
+  OK   сценарий popular+online
+
+=== 5. Дополнительно: некорректный запрос (k=0) ===
+  OK   сервис отклоняет k=0 (код 422)
+
+ВСЕ ТЕСТЫ ПРОЙДЕНЫ
